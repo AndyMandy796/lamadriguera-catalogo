@@ -17,7 +17,7 @@ nav{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:n
 nav::-webkit-scrollbar{display:none}
 nav button{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:600 14px/1 system-ui,sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer}
 nav button[aria-pressed="true"]{background:#fff;color:#c4643c;border-color:#fff}
-main{max-width:900px;margin:0 auto;padding:10px 8px 110px;display:flex;flex-direction:column;gap:10px}
+main{max-width:900px;margin:0 auto;padding:10px 8px var(--fh,110px);display:flex;flex-direction:column;gap:10px}
 main img{width:100%;height:auto;display:block;border-radius:6px;background:#f6efe4;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 main img.hide{display:none}
 </style></head><body>
@@ -105,7 +105,15 @@ main img.hide{display:none}
 <img src="p/073.jpg" data-cat="mujer" width="900" height="1165" alt="Página 73 del catálogo" loading="lazy" decoding="async">
 <img src="p/074.jpg" data-cat="all" width="900" height="1165" alt="Página 74 del catálogo" loading="lazy" decoding="async">
 </main>
-<footer><a href="https://wa.me/50240181828">Pedir por WhatsApp</a><span>WhatsApp 4026-6143 · 4018-1828 · 5318-8246 · Envíos a toda Guatemala</span></footer>
+<footer><a href="https://wa.me/50240181828">Pedir por WhatsApp</a><span>WhatsApp 4026-6143 · 4018-1828 · 5318-8246 · Envíos a toda Guatemala</span></footer><script>
+/* Netlify agrega su badge en la esquina inferior derecha; si aparece, se deja espacio libre debajo del pie para que no tape los números */
+(function(){const f=document.querySelector('footer');let tries=0;
+function fit(){const b=document.getElementById('nl-badge-frame');
+ if(b){const r=b.getBoundingClientRect();const h=(r.height>0&&r.height<200)?Math.round(window.innerHeight-r.top)+8:0;
+  f.style.paddingBottom=h?h+'px':'';document.documentElement.style.setProperty('--fh',(f.offsetHeight+20)+'px');}
+ if(++tries<20)setTimeout(fit,500);}
+fit();addEventListener('resize',fit);})();
+</script>
 <script>
 const n=document.getElementById('n'),all=[...document.querySelectorAll('main img')],btns=[...document.querySelectorAll('nav button')];
 let vis=all;
